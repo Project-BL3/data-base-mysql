@@ -17,7 +17,7 @@ CREATE TABLE `user_table`(
 CREATE TABLE `pix_key_table`(
 	`id` INT NOT NULL AUTO_INCREMENT,
     `id_user` INT NOT NULL,
-    `key` VARCHAR(55) NOT NULL UNIQUE,
+    `key_pix` VARCHAR(55) NOT NULL UNIQUE,
     PRIMARY KEY(`id`),
     /* constraint? Colocar dps*/
     FOREIGN KEY (`id_user`) REFERENCES `user_table`(`id`)
@@ -30,6 +30,7 @@ CREATE TABLE `transferencias_pix_table`(
     /* E se o usuário deletar a chave pix dps? */
     `id_key_destinatario` INT NOT NULL,
     `money_amount` DECIMAL(15, 2) NOT NULL DEFAULT 0,
+    `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY(`id`),
     FOREIGN KEY(`id_remetente`) REFERENCES `user_table`(`id`),
     FOREIGN KEY(`id_destinatario`) REFERENCES `user_table`(`id`),
